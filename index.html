@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Send Me a Message 📩</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #fff;
+    margin:0; padding:0;
+    display:flex; justify-content:center; align-items:center;
+    height:100vh;
+  }
+  .card {
+    background: rgba(255,255,255,0.05);
+    padding:25px;
+    border-radius:12px;
+    width:90%; max-width:400px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.6);
+    transition:0.3s;
+  }
+  h1 { margin-bottom:10px; }
+  p { font-size:0.9em; color:#cbd5e1; }
+  textarea, input {
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+    border:none;
+    outline:none;
+    font-size:1em;
+  }
+  button {
+    background:#06b6d4;
+    color:#000;
+    font-weight:bold;
+    border:none;
+    padding:12px;
+    border-radius:8px;
+    cursor:pointer;
+    width:100%;
+    font-size:1em;
+    transition:0.2s;
+  }
+  button:hover { background:#0891b2; }
+  .thankyou { display:none; }
+  a { color:#38bdf8; text-decoration:none; font-weight:bold; display:inline-block; margin-top:15px; }
+</style>
+</head>
+<body>
+  <div class="card" id="card">
+    <!-- Form -->
+    <div id="formArea">
+      <h1>Drop me a message ✨</h1>
+      <p>Type your message and optionally your IG handle 👇</p>
+      <form id="msgForm">
+        <textarea name="message" id="message" placeholder="Type your message..." required></textarea>
+        <input type="text" name="instagram" id="instagram" placeholder="Your Instagram handle (optional)">
+        <button type="submit">Send 🚀</button>
+      </form>
+    </div>
+    <!-- Thank You -->
+    <div id="thankYouArea" class="thankyou">
+      <h1>Thank You 🎉</h1>
+      <p>Your message has been sent successfully!<br>I’ll check it soon 💌</p>
+      <a href="#" id="backBtn">⬅ Send Another</a>
+    </div>
+  </div>
+
+<script>
+  const form = document.getElementById('msgForm');
+  const messageInput = document.getElementById('message');
+  const igInput = document.getElementById('instagram');
+  const formArea = document.getElementById('formArea');
+  const thankYouArea = document.getElementById('thankYouArea');
+  const backBtn = document.getElementById('backBtn');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    // Collect data
+    const msg = messageInput.value.trim();
+    const ig = igInput.value.trim();
+    if(!msg) return alert('Type a message first!');
+    
+    // Send via Formsubmit
+    const email = "suhail0suhail10@gmail.com"; // replace with your email
+    const formsubmitURL = `https://formsubmit.co/${email}`;
+    
+    fetch(formsubmitURL, {
+      method: "POST",
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `message=${encodeURIComponent(msg)}&instagram=${encodeURIComponent(ig)}&_captcha=false`
+    })
+    .then(res => {
+      // Show thank you message
+      formArea.style.display = 'none';
+      thankYouArea.style.display = 'block';
+      // Clear inputs
+      messageInput.value = '';
+      igInput.value = '';
+    })
+    .catch(err => alert('Failed to send: ' + err));
+  });
+
+  backBtn.addEventListener('click', e => {
+    e.preventDefault();
+    thankYouArea.style.display = 'none';
+    formArea.style.display = 'block';
+  });
+</script>
+</body>
+</html>
